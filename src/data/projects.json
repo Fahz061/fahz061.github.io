@@ -44,7 +44,7 @@
       "JDBC",
       "MySQL"
     ],
-    "repository": "https://github.com/Fahz061/Garage-Appointment-System",
+    "repository": "https://github.com/Fahz061/Garage-Appointment-System/tree/main/src",
     "contribution": "I worked with Jacob Magera on a Java desktop application that connects a Swing interface to MySQL. The project includes a relational schema, Java models, JDBC connections, and data access classes for customers and appointments.",
     "focus": "The DAO pattern keeps database operations separate from the interface, so the appointment screens can use Java models without building SQL themselves."
   },
