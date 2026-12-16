@@ -10,8 +10,10 @@ const artifacts = [
 <section class="artifact-demo" aria-labelledby="demo-title" data-artifact-demo>
   <h2 id="demo-title">Try the artifact search</h2>
   <p>A browser demo with sample records from the project.</p>
-  <label for="demo-search">Search by title, type, or artist</label>
-  <input id="demo-search" type="search" placeholder="Try Hokusai" />
+  <div data-controls hidden>
+    <label for="demo-search">Search by title, type, or artist</label>
+    <input id="demo-search" type="search" placeholder="Try Hokusai" />
+  </div>
   <p class="demo-status" aria-live="polite" data-count>{artifacts.length} artifacts</p>
   <div class="table-wrap" tabindex="0" role="region" aria-label="Matching artifacts">
     <table>
@@ -26,10 +28,11 @@ const artifacts = [
 </section>
 <script>
   const demo = document.querySelector('[data-artifact-demo]');
-  const field = demo?.querySelector<HTMLInputElement>('input');
+  const controls = demo?.querySelector<HTMLElement>('[data-controls]');
+  const field = controls?.querySelector('input');
   const count = demo?.querySelector('[data-count]');
   const rows = Array.from(demo?.querySelectorAll<HTMLTableRowElement>('[data-artifact]') ?? []);
-  if (field && count) {
+  if (controls && field && count) {
     field.addEventListener('input', () => {
       const term = field.value.toLowerCase().trim();
       let matches = 0;
@@ -43,5 +46,6 @@ const artifacts = [
         ? 'No matching artifacts'
         : matches + (matches === 1 ? ' artifact' : ' artifacts');
     });
+    controls.hidden = false;
   }
 </script>
