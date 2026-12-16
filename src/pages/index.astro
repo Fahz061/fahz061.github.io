@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
-<Base title="Fahad Malik | Software Development Portfolio" description="Computer science student at Vanier College in Greater Montréal. Explore Fahad Malik's web APIs, Java applications, and Unity coursework.">
+<Base title="Fahad Malik | Software Development Portfolio" description="Fahad Malik is a computer science student at Vanier College in Greater Montréal. See his work on a museum catalog API, an auction marketplace, and a Java appointment system.">
   <section class="hero" aria-labelledby="name">
     <div class="hero-copy">
       <p class="label"><span class="status-dot" aria-hidden="true"></span> Seeking a software development internship</p>
@@ -37,6 +37,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
           </div>
           <h3><a href={'/projects/' + id + '/'}>{data.title}</a></h3>
           <p class="project-summary">{data.summary}</p>
+          <p class="project-role">{data.role}</p>
           <ul class="tags" aria-label="Technologies">
             {data.stack.map((item) => <li>{item}</li>)}
           </ul>
@@ -49,7 +50,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
     <div>
       <p class="label">Vanier College · Computer Science</p>
       <h2 id="about-title">About me</h2>
-      <p>I like figuring out what happens between a button click and a database update. My coursework has taken me from PHP and MariaDB web services to Java and MySQL desktop apps, with some Unity and C# along the way.</p>
+      <p>I like figuring out what happens between a button click and a database update. I use PHP and JavaScript to build web apps and APIs, and Java with MySQL for desktop projects.</p>
     </div>
     <div class="contact">
       <h3>Get in touch</h3>
