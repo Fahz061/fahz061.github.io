@@ -1,0 +1,65 @@
+[
+  {
+    "id": "artifacts",
+    "order": 1,
+    "title": "Art & Artifacts",
+    "type": "Web services",
+    "summary": "A REST API and browser client for exploring a museum collection, managing artifact records, and finding artist credits.",
+    "stack": [
+      "PHP",
+      "Slim",
+      "MariaDB",
+      "JavaScript",
+      "Bootstrap"
+    ],
+    "repository": "https://github.com/Y0lk4/art-api/tree/F-BRANCH",
+    "contribution": "I worked on the artifact resource in our team API. I implemented the collection reads and filters, added create, update and delete operations, and documented their contracts in OpenAPI. I built a separate JavaScript client to search the catalog and send JSON requests.",
+    "focus": "I used consistent IDs and error responses across the endpoints. On the client, I kept the applied filters when a user moved between pages and updated the table after a successful change.",
+    "demo": true
+  },
+  {
+    "id": "anyauction",
+    "order": 2,
+    "title": "AnyAuction",
+    "type": "Team web application",
+    "summary": "A marketplace where buyers can track listings and bid, and sellers can list items for auction.",
+    "stack": [
+      "PHP",
+      "SQL",
+      "JavaScript"
+    ],
+    "repository": "https://github.com/seanlussier1/AnyAuction",
+    "contribution": "I worked with Sean Lussier and Matthew Pietracupa on a PHP and SQL auction marketplace. Our team built the workflows for creating auction listings, bidding, and saving items to a watchlist.",
+    "focus": "The repository shows how the auction, browse, search, notifications, and watchlist responsibilities were divided across controllers and models."
+  },
+  {
+    "id": "garage-appointments",
+    "order": 3,
+    "title": "Garage Appointment System",
+    "type": "Team desktop application",
+    "summary": "A Java Swing app for managing customers and service appointments at an auto garage.",
+    "stack": [
+      "Java",
+      "Swing",
+      "JDBC",
+      "MySQL"
+    ],
+    "repository": "https://github.com/Fahz061/Garage-Appointment-System",
+    "contribution": "I worked with Jacob Magera on a Java desktop application that connects a Swing interface to MySQL. The project includes a relational schema, Java models, JDBC connections, and data access classes for customers and appointments.",
+    "focus": "The DAO pattern keeps database operations separate from the interface, so the appointment screens can use Java models without building SQL themselves."
+  },
+  {
+    "id": "unity-gameplay-lab",
+    "order": 4,
+    "title": "Unity Gameplay Lab",
+    "type": "Game programming coursework",
+    "summary": "An interactive Unity lab with C# scripts for player and trap behaviour.",
+    "stack": [
+      "Unity",
+      "C#"
+    ],
+    "repository": "https://github.com/Fahz061/Lab3GameProg2",
+    "contribution": "I built this project for a game programming lab. The repository contains the Unity project files and C# scripts for the player and in-scene traps.",
+    "focus": "The player and trap logic live in separate scripts so they can be changed and tested independently in Unity."
+  }
+]

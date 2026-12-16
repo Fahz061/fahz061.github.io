@@ -1,155 +1,60 @@
 ---
-const title = 'Fahad Malik — Software Development Portfolio';
-const description = 'Fahad Malik, Computer Science student at Vanier College. Selected work in web development, Java, and Unity.';
-const github = 'https://github.com/Fahz061';
-const projects = [
-  {
-    title: 'AnyAuction',
-    context: 'Team web application',
-    summary: 'An online auction marketplace where users can list items, place bids, and keep track of auctions on a watchlist.',
-    stack: 'PHP · SQL',
-    url: 'https://github.com/seanlussier1/AnyAuction',
-  },
-  {
-    title: 'Game Programming Lab',
-    context: 'Game development coursework',
-    summary: 'A Unity project for a game programming course. The repository contains the project assets and editor settings.',
-    stack: 'Unity · C#',
-    url: 'https://github.com/Fahz061/Lab3GameProg2',
-  },
-  {
-    title: 'Garage Appointment System',
-    context: 'Team desktop application',
-    summary: 'A desktop application for managing garage customers and appointments. A Swing interface connects to MySQL through JDBC, with data access organized into DAO classes.',
-    stack: 'Java · Swing · JDBC · MySQL',
-  },
-];
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import terminal from '../assets/terminal.png';
+import Base from '../layouts/Base.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
+<Base title="Fahad Malik | Software Development Portfolio" description="Computer science student at Vanier College in Greater Montréal. Explore Fahad Malik's web APIs, Java applications, and Unity coursework.">
+  <section class="hero" aria-labelledby="name">
+    <div class="hero-copy">
+      <p class="label"><span class="status-dot" aria-hidden="true"></span> Seeking a software development internship</p>
+      <h1 id="name">Fahad<br />Malik<span>.</span></h1>
+      <p class="intro">I study computer science at Vanier College and build web applications, REST APIs, and desktop software.</p>
+      <div class="actions">
+        <a href="#work" class="button primary">View my work <span aria-hidden="true">↓</span></a>
+        <a href="https://github.com/Fahz061" class="button secondary">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="visual-frame"><Image src={terminal} alt="" widths={[480, 720, 960, 1200]} sizes="(max-width: 760px) 94vw, 45vw" format="webp" loading="eager" fetchpriority="high" /></div>
+      <div class="visual-edge"><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <meta name="theme-color" content="#f6f3ed" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <link rel="canonical" href={Astro.site} />
-    <title>{title}</title>
-  </head>
-  <body>
-    <header class="shell site-header">
-      <a class="wordmark" href="#top">Fahad Malik</a>
-      <nav aria-label="Main">
-        <a href="#projects">Work</a>
-        <a href={github}>GitHub <span aria-hidden="true">↗</span></a>
-      </nav>
-    </header>
+  <section id="work" class="work" aria-labelledby="work-title">
+    <div class="section-heading">
+      <h2 id="work-title">Selected work</h2>
+      <a href="https://github.com/Fahz061">More on GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="project-grid">
+      {projects.map(({ id, data }) => (
+        <article class="project">
+          <div class="project-top">
+            <p class="label">{data.type}</p>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+          <h3><a href={'/projects/' + id + '/'}>{data.title}</a></h3>
+          <p class="project-summary">{data.summary}</p>
+          <ul class="tags" aria-label="Technologies">
+            {data.stack.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
 
-    <main id="top" class="shell">
-      <section class="hero" aria-labelledby="hero-title">
-        <div>
-          <p class="context">Computer Science · Vanier College</p>
-          <h1 id="hero-title">Fahad<br />Malik<span>.</span></h1>
-        </div>
-        <div class="introduction">
-          <p>I build web applications, Java desktop software, and Unity projects.</p>
-          <p class="availability">Seeking a software development internship.</p>
-          <a class="primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
-        </div>
-      </section>
-
-      <section id="projects" aria-labelledby="work-title">
-        <div class="section-heading">
-          <h2 id="work-title">Selected work</h2>
-          <a href={github}>More on GitHub <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="project-grid">
-          {projects.map((project) => (
-            <article class="project">
-              <p class="project-context">{project.context}</p>
-              <h3>{project.title}</h3>
-              <p class="summary">{project.summary}</p>
-              <p class="stack">{project.stack}</p>
-              {project.url && <a class="project-link" href={project.url} aria-label={`View ${project.title} on GitHub`}>View repository <span aria-hidden="true">↗</span></a>}
-            </article>
-          ))}
-        </div>
-      </section>
-    </main>
-
-    <footer class="shell site-footer">
-      <p>Fahad Malik</p>
-      <a href={github}>@Fahz061 on GitHub <span aria-hidden="true">↗</span></a>
-    </footer>
-  </body>
-</html>
-
-<style is:global>
-  :root {
-    color-scheme: light;
-    --paper: #f6f3ed;
-    --surface: #fffcf7;
-    --ink: #202420;
-    --muted: #555a51;
-    --rule: #d0cdc1;
-    --accent: #9d372a;
-    --deep: #24312b;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-padding-top: 2rem; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
-  h1, h2, h3, p { margin: 0; }
-  a { color: inherit; text-underline-offset: 4px; }
-  a:hover { color: var(--accent); }
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-  .shell { width: min(1180px, calc(100% - 80px)); margin-inline: auto; }
-  .site-header, .site-footer, .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-  .site-header { min-height: 76px; border-bottom: 1px solid var(--rule); }
-  .wordmark { font-weight: 750; text-decoration: none; }
-  nav { display: flex; flex-wrap: wrap; gap: clamp(14px, 3vw, 34px); }
-  nav a, .section-heading a, .site-footer a { font-size: .92rem; font-weight: 650; }
-
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    align-items: end;
-    gap: clamp(30px, 7vw, 98px);
-    padding: clamp(64px, 9vw, 130px) 0;
-  }
-  .context, .project-context { color: var(--accent); font-size: .79rem; font-weight: 750; letter-spacing: .065em; text-transform: uppercase; }
-  h1, h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; letter-spacing: -.06em; }
-  h1 { margin: 16px 0 0 -.075em; font-size: clamp(5rem, 12vw, 10rem); line-height: .79; }
-  h1 span { color: var(--accent); }
-  .introduction { border-left: 1px solid var(--rule); padding: 0 0 2px clamp(20px, 4vw, 44px); }
-  .introduction > p:first-child { max-width: 23ch; font-size: clamp(1.4rem, 2.5vw, 2.15rem); line-height: 1.25; letter-spacing: -.025em; }
-  .availability { margin-top: 16px; color: var(--muted); }
-  .primary { display: inline-flex; align-items: center; gap: 14px; margin-top: 24px; padding: 10px 15px; border: 1px solid var(--deep); border-radius: 3px; background: var(--deep); color: white; font-size: .9rem; font-weight: 700; text-decoration: none; }
-  .primary:hover { background: var(--paper); color: var(--deep); }
-
-  .section-heading { border-top: 1px solid var(--rule); margin-bottom: 20px; padding-top: 22px; }
-  h2 { font-size: clamp(2rem, 4vw, 3.3rem); line-height: 1; }
-  .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .project { display: flex; flex-direction: column; align-items: start; padding: clamp(18px, 2.6vw, 30px); background: var(--surface); border: 1px solid var(--rule); border-top: 3px solid var(--deep); }
-  h3 { margin-top: 12px; font-size: clamp(1.15rem, 2vw, 1.55rem); line-height: 1.2; letter-spacing: -.025em; }
-  .summary { margin: 12px 0 20px; color: var(--muted); }
-  .stack { margin-top: auto; font-size: .84rem; font-weight: 700; }
-  .project-link { margin-top: 16px; font-size: .88rem; font-weight: 700; }
-  .site-footer { margin-top: 65px; min-height: 75px; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
-
-  @media (max-width: 780px) {
-    .shell { width: calc(100% - 44px); }
-    .hero { grid-template-columns: 1fr; }
-    .introduction { margin-top: 8px; }
-    .project-grid { grid-template-columns: 1fr; }
-  }
-
-  @media (max-width: 370px) {
-    .shell { width: calc(100% - 30px); }
-    h1 { font-size: clamp(3.85rem, 16vw, 5rem); }
-    .section-heading { align-items: flex-start; flex-direction: column; }
-  }
-</style>
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div>
+      <p class="label">Vanier College · Computer Science</p>
+      <h2 id="about-title">About me</h2>
+      <p>I like figuring out what happens between a button click and a database update. My coursework has taken me from PHP and MariaDB web services to Java and MySQL desktop apps, with some Unity and C# along the way.</p>
+    </div>
+    <div class="contact">
+      <h3>Get in touch</h3>
+      <p>I’m looking for a software development internship in Greater Montréal.</p>
+      <a href="https://www.linkedin.com/in/fahad-m-9b8b64198/" class="button secondary">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</Base>

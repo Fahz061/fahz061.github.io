@@ -1,0 +1,55 @@
+---
+import '../styles/site.css';
+import { getImage } from 'astro:assets';
+import terminal from '../assets/terminal.png';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+const preview = await getImage({ src: terminal, width: 1200, format: 'webp' });
+const github = 'https://github.com/Fahz061';
+const linkedin = 'https://www.linkedin.com/in/fahad-m-9b8b64198/';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0d1014" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL(preview.src, canonical)} />
+    <link rel="canonical" href={canonical} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="/" aria-label="Fahad Malik home"><span aria-hidden="true" class="monogram">FM</span><span>Fahad Malik</span></a>
+        <nav aria-label="Main">
+          <a href="/#work">Work</a>
+          <a href="/#about">About</a>
+          <a href={linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="shell"><slot /></main>
+    <footer class="shell site-footer">
+      <span>Fahad Malik · Greater Montréal</span>
+      <div>
+        <a href={github}>GitHub <span aria-hidden="true">↗</span></a>
+        <a href={linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </footer>
+  </body>
+</html>

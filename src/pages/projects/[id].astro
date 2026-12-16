@@ -1,0 +1,42 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArtifactDemo from '../../components/ArtifactDemo.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('projects')).map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { data } = Astro.props.project;
+---
+<Base title={data.title + ' | Fahad Malik'} description={data.summary}>
+  <article class="detail">
+    <a href="/#work" class="back">← All projects</a>
+    <header class="detail-header">
+      <p class="label">{data.type}</p>
+      <h1>{data.title}</h1>
+      <p class="intro">{data.summary}</p>
+      <ul class="tags" aria-label="Technologies">
+        {data.stack.map((item) => <li>{item}</li>)}
+      </ul>
+      <a href={data.repository} class="button primary">View repository <span aria-hidden="true">↗</span></a>
+    </header>
+    <div class="detail-notes">
+      <section>
+        <h2>My contribution</h2>
+        <p>{data.contribution}</p>
+      </section>
+      <section>
+        <h2>How it works</h2>
+        <p>{data.focus}</p>
+      </section>
+    </div>
+    {data.demo && <ArtifactDemo />}
+  </article>
+</Base>

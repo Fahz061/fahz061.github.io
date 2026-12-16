@@ -1,0 +1,47 @@
+---
+const artifacts = [
+  { title: 'Statue of Hatshepsut', type: 'Statue', credit: 'Anonymous' },
+  { title: 'The Parthenon Marbles (Fragment)', type: 'Sculpture', credit: 'Anonymous' },
+  { title: 'Under the Wave off Kanagawa', type: 'Woodblock Print', credit: 'Hokusai' },
+  { title: 'Study of a Young Woman', type: 'Painting', credit: 'Rembrandt' },
+  { title: 'Maya Relief Panel', type: 'Relief', credit: 'Anonymous' },
+];
+---
+<section class="artifact-demo" aria-labelledby="demo-title" data-artifact-demo>
+  <h2 id="demo-title">Try the artifact search</h2>
+  <p>A browser demo with sample records from the project.</p>
+  <label for="demo-search">Search by title, type, or artist</label>
+  <input id="demo-search" type="search" placeholder="Try Hokusai" />
+  <p class="demo-status" aria-live="polite" data-count>{artifacts.length} artifacts</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Matching artifacts">
+    <table>
+      <thead><tr><th scope="col">Artifact</th><th scope="col">Type</th><th scope="col">Artist</th></tr></thead>
+      <tbody>
+        {artifacts.map(({ title, type, credit }) => (
+          <tr data-artifact><td>{title}</td><td>{type}</td><td>{credit}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+<script>
+  const demo = document.querySelector('[data-artifact-demo]');
+  const field = demo?.querySelector<HTMLInputElement>('input');
+  const count = demo?.querySelector('[data-count]');
+  const rows = Array.from(demo?.querySelectorAll<HTMLTableRowElement>('[data-artifact]') ?? []);
+  if (field && count) {
+    field.addEventListener('input', () => {
+      const term = field.value.toLowerCase().trim();
+      let matches = 0;
+
+      for (const row of rows) {
+        row.hidden = !(row.textContent ?? '').toLowerCase().includes(term);
+        if (!row.hidden) matches++;
+      }
+
+      count.textContent = matches === 0
+        ? 'No matching artifacts'
+        : matches + (matches === 1 ? ' artifact' : ' artifacts');
+    });
+  }
+</script>
