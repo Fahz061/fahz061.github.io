@@ -167,6 +167,7 @@ h2 {
   border: 1px solid var(--rule);
   background: var(--panel);
 }
+.project:first-child { grid-column: 1 / -1; }
 .project:hover, .project:focus-within { border-color: #856747; }
 .project-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .6rem; }
 .card-arrow {
@@ -183,7 +184,8 @@ h2 {
 .project h3, .contact h3 { font-size: clamp(1.6rem, 3vw, 2.35rem); line-height: 1.07; letter-spacing: -.045em; }
 .project h3 a { text-decoration: none; }
 .project h3 a::after { content: ""; position: absolute; inset: 0; }
-.project-summary { margin: .72rem 0 1rem; color: var(--muted); max-width: 53ch; }
+.project-summary { margin: .72rem 0 .35rem; color: var(--muted); max-width: 65ch; }
+.project-role { margin-bottom: 1rem; color: var(--text); }
 .tags { display: flex; flex-wrap: wrap; gap: .42rem; padding: 0; margin: 0; list-style: none; }
 .project .tags { margin-top: auto; }
 .tags li {
@@ -214,6 +216,9 @@ h2 {
 .detail-header .tags { margin: 1.1rem 0; }
 .detail-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; border-top: 1px solid var(--rule); padding-top: 1.5rem; }
 .detail-notes h2, .artifact-demo h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.045em; margin-bottom: .55rem; }
+.contributions { padding-left: 1.15rem; margin: 0 0 .85rem; max-width: 63ch; color: var(--muted); }
+.contributions li + li { margin-top: .45rem; }
+.source-link { color: var(--amber); text-underline-offset: .2em; }
 .artifact-demo { margin-top: 2.1rem; padding: clamp(1rem, 3vw, 1.8rem); border: 1px solid var(--rule); background: var(--panel); }
 .artifact-demo label { display: block; margin: 1rem 0 .35rem; font: .84rem var(--mono); }
 .artifact-demo input { width: min(100%, 24rem); padding: .63rem .75rem; background: var(--ink); color: var(--text); border: 1px solid var(--rule); font: inherit; }

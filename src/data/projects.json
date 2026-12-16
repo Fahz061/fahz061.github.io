@@ -3,8 +3,9 @@
     "id": "artifacts",
     "order": 1,
     "title": "Art & Artifacts",
-    "type": "Web services",
-    "summary": "A REST API and browser client for exploring a museum collection, managing artifact records, and finding artist credits.",
+    "type": "REST API and browser client",
+    "summary": "A museum catalog for filtering artifacts, looking up artist credits, and managing collection records.",
+    "role": "I built the artifact endpoints and a JavaScript catalog client.",
     "stack": [
       "PHP",
       "Slim",
@@ -12,9 +13,17 @@
       "JavaScript",
       "Bootstrap"
     ],
-    "repository": "https://github.com/Y0lk4/art-api/tree/F-BRANCH",
-    "contribution": "I worked on the artifact resource in our team API. I implemented the collection reads and filters, added create, update and delete operations, and documented their contracts in OpenAPI. I built a separate JavaScript client to search the catalog and send JSON requests.",
-    "focus": "I used consistent IDs and error responses across the endpoints. On the client, I kept the applied filters when a user moved between pages and updated the table after a successful change.",
+    "repository": "https://github.com/Y0lk4/art-api",
+    "contributions": [
+      "Built the artifact list and detail endpoints, including filters for title, department, culture, and public-domain status.",
+      "Implemented create, update, and delete operations with request validation and documented the API in OpenAPI.",
+      "Built a separate Bootstrap and JavaScript client with paginated search, artist-credit lookup, and forms to add and delete records."
+    ],
+    "source": {
+      "label": "Read my OpenAPI spec",
+      "url": "https://github.com/Y0lk4/art-api/blob/main/docs/fahad_specs.yaml"
+    },
+    "focus": "Slim routes pass requests to a service that validates input and a model that queries MariaDB. The catalog client keeps the selected filters when users move between pages. The search demo below uses a small sample dataset.",
     "demo": true
   },
   {
@@ -22,22 +31,31 @@
     "order": 2,
     "title": "AnyAuction",
     "type": "Team web application",
-    "summary": "A marketplace where buyers can track listings and bid, and sellers can list items for auction.",
+    "summary": "An auction marketplace where users can list items, place bids, and save auctions to a watchlist.",
+    "role": "I built the admin dashboard and moderation tools.",
     "stack": [
       "PHP",
       "SQL",
       "JavaScript"
     ],
     "repository": "https://github.com/seanlussier1/AnyAuction",
-    "contribution": "I worked with Sean Lussier and Matthew Pietracupa on a PHP and SQL auction marketplace. Our team built the workflows for creating auction listings, bidding, and saving items to a watchlist.",
-    "focus": "The repository shows how the auction, browse, search, notifications, and watchlist responsibilities were divided across controllers and models."
+    "contributions": [
+      "Built the admin dashboard and routes to remove listings, warn users, and ban or unban accounts.",
+      "Added database migrations and model methods for moderation, and updated sign-in to block banned accounts."
+    ],
+    "source": {
+      "label": "See my admin controller",
+      "url": "https://github.com/seanlussier1/AnyAuction/blob/main/src/Controllers/AdminController.php"
+    },
+    "focus": "The dashboard sends each moderation action to a PHP controller. It checks the admin role and form token before updating the listing or account through the model."
   },
   {
     "id": "garage-appointments",
     "order": 3,
     "title": "Garage Appointment System",
     "type": "Team desktop application",
-    "summary": "A Java Swing app for managing customers and service appointments at an auto garage.",
+    "summary": "A Java desktop app for managing customers and booking service appointments at an auto garage.",
+    "role": "I built the Java database layer and appointment controller logic.",
     "stack": [
       "Java",
       "Swing",
@@ -45,21 +63,14 @@
       "MySQL"
     ],
     "repository": "https://github.com/Fahz061/Garage-Appointment-System/tree/main/src",
-    "contribution": "I worked with Jacob Magera on a Java desktop application that connects a Swing interface to MySQL. The project includes a relational schema, Java models, JDBC connections, and data access classes for customers and appointments.",
-    "focus": "The DAO pattern keeps database operations separate from the interface, so the appointment screens can use Java models without building SQL themselves."
-  },
-  {
-    "id": "unity-gameplay-lab",
-    "order": 4,
-    "title": "Unity Gameplay Lab",
-    "type": "Game programming coursework",
-    "summary": "An interactive Unity lab with C# scripts for player and trap behaviour.",
-    "stack": [
-      "Unity",
-      "C#"
+    "contributions": [
+      "Implemented JDBC data access for appointments, employees, and services and added a factory for the DAO classes.",
+      "Wrote controller logic that validates inputs and handles appointment creation, editing, and deletion from the Swing interface."
     ],
-    "repository": "https://github.com/Fahz061/Lab3GameProg2",
-    "contribution": "I built this project for a game programming lab. The repository contains the Unity project files and C# scripts for the player and in-scene traps.",
-    "focus": "The player and trap logic live in separate scripts so they can be changed and tested independently in Unity."
+    "source": {
+      "label": "See my DAO and controller changes",
+      "url": "https://github.com/Fahz061/Garage-Appointment-System/commit/247b61fb80e3374b7823addc4f93bf6c5edaed90"
+    },
+    "focus": "Swing passes the form input to the controller, which checks it before calling the DAO. The DAO handles SQL through JDBC and returns Java objects for the interface to display."
   }
 ]

@@ -25,12 +25,18 @@ const { data } = Astro.props.project;
       <ul class="tags" aria-label="Technologies">
         {data.stack.map((item) => <li>{item}</li>)}
       </ul>
-      <a href={data.repository} class="button primary">View repository <span aria-hidden="true">↗</span></a>
+      <div class="actions">
+        {data.demo && <a href="#demo-title" class="button primary">Try the search demo <span aria-hidden="true">↓</span></a>}
+        <a href={data.repository} class:list={['button', data.demo ? 'secondary' : 'primary']}>View repository <span aria-hidden="true">↗</span></a>
+      </div>
     </header>
     <div class="detail-notes">
       <section>
         <h2>My contribution</h2>
-        <p>{data.contribution}</p>
+        <ul class="contributions">
+          {data.contributions.map((item) => <li>{item}</li>)}
+        </ul>
+        <a href={data.source.url} class="source-link">{data.source.label} <span aria-hidden="true">↗</span></a>
       </section>
       <section>
         <h2>How it works</h2>
