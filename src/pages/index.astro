@@ -7,9 +7,17 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 ---
 <Base title="Fahad Malik | Software Development Portfolio" description="Fahad Malik is a computer science student at Vanier College in Greater Montréal. See his work on a museum catalog API, an auction marketplace, and a Java appointment system.">
   <section class="hero" aria-labelledby="name">
+    <div class="code-lines" aria-hidden="true">
+      <code><b>const</b> query = new URLSearchParams(&#123; page &#125;);</code>
+      <code><b>await</b> fetch(uri, requestOptions);</code>
+      <code><b>return</b> JSON.parse(text);</code>
+    </div>
     <div class="hero-copy">
       <p class="label"><span class="status-dot" aria-hidden="true"></span> Seeking a software development internship</p>
-      <h1 id="name">Fahad<br />Malik<span>.</span></h1>
+      <div class="hero-name">
+        <h1 id="name">Fahad<br />Malik<span>.</span></h1>
+        <code aria-hidden="true"><b>if</b> (!response.ok) &#123;<br />&nbsp; <b>return</b> null;<br />&#125;</code>
+      </div>
       <p class="intro">I study computer science at Vanier College and build web applications, REST APIs, and desktop software.</p>
       <div class="actions">
         <a href="#work" class="button primary">View my work <span aria-hidden="true">↓</span></a>

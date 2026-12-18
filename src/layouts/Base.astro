@@ -2,6 +2,7 @@
 import '../styles/site.css';
 import { getImage } from 'astro:assets';
 import terminal from '../assets/terminal.png';
+import CodeSky from '../components/CodeSky.astro';
 
 interface Props {
   title: string;
@@ -31,7 +32,8 @@ const linkedin = 'https://www.linkedin.com/in/fahad-m-9b8b64198/';
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <title>{title}</title>
   </head>
-  <body>
+  <body class:list={{ 'project-page': Astro.url.pathname.startsWith('/projects/') }}>
+    <CodeSky />
     <a href="#main" class="skip">Skip to content</a>
     <header class="site-header">
       <div class="shell header-inner">
@@ -40,6 +42,9 @@ const linkedin = 'https://www.linkedin.com/in/fahad-m-9b8b64198/';
           <a href="/#work">Work</a>
           <a href="/#about">About</a>
           <a href={linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
+          <button id="background-motion" type="button" hidden>
+            <span aria-hidden="true"></span> Motion
+          </button>
         </nav>
       </div>
     </header>
