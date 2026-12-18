@@ -4,9 +4,10 @@ import { z } from 'astro/zod';
 
 const projects = defineCollection({
   loader: file('src/data/projects.json'),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     order: z.number().int(),
     title: z.string(),
+    artwork: image(),
     type: z.string(),
     summary: z.string(),
     role: z.string(),
