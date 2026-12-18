@@ -1,0 +1,211 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+const { projects } = Astro.props;
+---
+
+<section class="showcase" aria-roledescription="carousel" aria-label="Featured projects">
+  <div class="screen">
+    {projects.map(({ data, id }, index) => (
+      <a class="scene" data-project={id} href={'/projects/' + id + '/'} inert={index !== 0}>
+        <img src={data.artwork.src} alt="" width={data.artwork.width} height={data.artwork.height}
+          fetchpriority={index === 0 ? 'high' : 'low'} />
+        <span>{data.title}</span>
+      </a>
+    ))}
+  </div>
+  <div class="controls" hidden>
+    <button class="playback" type="button" aria-label="Play slideshow"></button>
+    <div class="position" aria-hidden="true">
+      {projects.map((_, index) => <span class:list={{ current: index === 0 }}></span>)}
+    </div>
+    <button type="button" class="previous" aria-label="Previous project">←</button>
+    <button type="button" class="next" aria-label="Next project">→</button>
+  </div>
+  <span class="announcement" role="status"></span>
+</section>
+
+<script>
+  const showcase = document.querySelector<HTMLElement>('.showcase')!;
+  const screen = showcase.querySelector<HTMLElement>('.screen')!;
+  const scenes = showcase.querySelectorAll<HTMLAnchorElement>('.scene');
+  const markers = showcase.querySelectorAll('.position span');
+  const playback = showcase.querySelector<HTMLButtonElement>('.playback')!;
+  const announcement = showcase.querySelector('.announcement')!;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  let timer: number | undefined;
+  let playing = false;
+
+  function show(offset: number) {
+    scenes[current].inert = true;
+    markers[current].classList.remove('current');
+    current = (current + offset + scenes.length) % scenes.length;
+    scenes[current].inert = false;
+    markers[current].classList.add('current');
+    if (!playing) announcement.textContent = scenes[current].innerText;
+  }
+
+  function setPlaying(enabled: boolean) {
+    playing = enabled;
+    window.clearInterval(timer);
+    showcase.classList.toggle('playing', enabled);
+    playback.setAttribute('aria-label', enabled ? 'Pause slideshow' : 'Play slideshow');
+    if (enabled) {
+      timer = window.setInterval(() => {
+        const hovering = window.matchMedia('(hover: hover)').matches && screen.matches(':hover');
+        if (!document.hidden && !hovering) show(1);
+      }, 6500);
+    }
+  }
+
+  function step(offset: number) {
+    setPlaying(false);
+    show(offset);
+  }
+
+  if (scenes.length > 1) {
+    showcase.querySelector<HTMLElement>('.controls')!.hidden = false;
+    playback.addEventListener('click', () => setPlaying(!playing));
+    showcase.querySelector('.previous')!.addEventListener('click', () => step(-1));
+    showcase.querySelector('.next')!.addEventListener('click', () => step(1));
+    let start: Touch | undefined;
+    screen.addEventListener('touchstart', (event) => {
+      start = event.touches.length === 1 ? event.touches[0] : undefined;
+    }, { passive: true });
+    screen.addEventListener('touchend', (event) => {
+      if (!start) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - start.clientX;
+      const dy = end.clientY - start.clientY;
+      start = undefined;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+    });
+    showcase.addEventListener('focusin', (event) => {
+      if (event.target !== playback) setPlaying(false);
+    });
+    showcase.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      const linkFocused = document.activeElement === scenes[current];
+      step(event.key === 'ArrowLeft' ? -1 : 1);
+      if (linkFocused) scenes[current].focus({ preventScroll: true });
+    });
+    reducedMotion.addEventListener('change', () => setPlaying(false));
+    setPlaying(!reducedMotion.matches);
+  }
+</script>
+
+<style>
+  .showcase {
+    position: relative;
+    padding: 9px 9px 0;
+    border: 1px solid #46515e;
+    background: var(--panel);
+    box-shadow: 8px 8px 0 #080a0c;
+  }
+  .showcase::before {
+    content: "";
+    position: absolute;
+    inset: -14% -5% -14% -15%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(#9ce8d160 1px, transparent 1.5px) 0 0 / 18px 18px;
+    mask-image: radial-gradient(ellipse, #000 55%, transparent 94%);
+    animation: drift 12s linear infinite;
+  }
+  .screen {
+    position: relative;
+    aspect-ratio: 1.4;
+    touch-action: pan-y pinch-zoom;
+    overflow: hidden;
+    background: var(--ink);
+  }
+  .scene {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-items: end;
+    text-decoration: none;
+    transition: opacity .65s;
+  }
+  .scene[inert] { opacity: 0; pointer-events: none; }
+  .scene:focus-visible { outline-offset: -4px; }
+  .scene img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .scene:not([inert]) img { animation: approach 10s ease-in-out alternate infinite; }
+  .scene::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    mix-blend-mode: screen;
+    animation: lamplight 4s ease-in-out alternate infinite;
+  }
+  [data-project="artifacts"]::before {
+    background: radial-gradient(ellipse at 9% 22%, #ffc06485, transparent 35%);
+  }
+  [data-project="anyauction"]::before {
+    background: radial-gradient(ellipse at 17% 21%, #ffad4caa, transparent 23%);
+  }
+  [data-project="garage-appointments"]::before {
+    background: radial-gradient(circle at 47% 53%, #ffb346, transparent 12%),
+                radial-gradient(circle at 18% 52%, #ffb346, transparent 10%);
+  }
+  .scene span {
+    position: relative;
+    z-index: 2;
+    padding: 3.5rem 1rem .8rem;
+    background: linear-gradient(transparent, #040911db 78%);
+    font-size: clamp(1rem, 1.55vw, 1.3rem);
+    font-weight: 650;
+    line-height: 1.25;
+  }
+  .scene span::after { content: " ↗"; color: var(--amber); }
+  .controls:not([hidden]) { display: flex; align-items: center; gap: .35rem; }
+  button {
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 46px;
+    border: none;
+    font: 1.45rem var(--mono);
+    color: var(--text);
+    background: transparent;
+  }
+  button:hover { color: var(--amber); }
+  button:focus-visible { outline-offset: -4px; }
+  .playback::before {
+    content: "";
+    border: 6px solid transparent;
+    border-left: 10px solid currentColor;
+    border-right: none;
+  }
+  .playing .playback::before { width: 10px; height: 12px; border: 0; border-inline: 3px solid; }
+  .position { display: flex; gap: 5px; margin-right: auto; }
+  .position span { width: 20px; height: 3px; background: #485362; }
+  .position .current { background: var(--amber); }
+  .announcement { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  @keyframes approach { to { transform: scale(1.055); } }
+  @keyframes lamplight { from { opacity: .1; } to { opacity: .8; } }
+  @keyframes drift { to { background-position: 18px -18px; } }
+  .showcase:not(.playing)::before, .showcase:not(.playing) .scene img,
+  .showcase:not(.playing) .scene::before { animation-play-state: paused; }
+  @media (max-width: 760px) {
+    .showcase::before { inset-inline: -12px; }
+    .screen { aspect-ratio: 1.5; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .showcase::before, .showcase .scene:not([inert]) img, .scene::before { animation: none; }
+    .scene::before { opacity: 0; }
+    .scene { transition: none; }
+  }
+</style>

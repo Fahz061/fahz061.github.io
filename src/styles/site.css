@@ -22,7 +22,7 @@ body {
 h1, h2, h3, p { margin: 0; }
 a { color: inherit; text-underline-offset: .24em; }
 a:hover { color: var(--amber); }
-a:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
   outline: 2px solid var(--mint);
   outline-offset: 4px;
 }
@@ -117,37 +117,6 @@ nav a:hover { color: var(--amber); }
 .primary:hover { color: var(--ink); background: #ffd79e; }
 .secondary { border-color: var(--rule); color: var(--text); }
 .secondary:hover { border-color: var(--amber); }
-.hero-visual {
-  padding: 10px 10px 0;
-  border: 1px solid #46515e;
-  background: var(--panel);
-  box-shadow: 9px 9px 0 #080a0c;
-}
-.visual-frame {
-  min-width: 0;
-  position: relative;
-  aspect-ratio: 1.17;
-  overflow: hidden;
-  background: #0a0d12;
-}
-.visual-frame::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border: 1px solid #f5c07935;
-  background: repeating-linear-gradient(180deg, transparent 0 4px, #02050728 5px 6px);
-}
-.visual-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.visual-edge {
-  display: flex;
-  gap: 4px;
-  justify-content: end;
-  align-items: center;
-  height: 22px;
-}
-.visual-edge i { width: 14px; height: 3px; background: var(--rule); }
-.visual-edge i:last-child { background: var(--amber); }
 .section-heading {
   padding-top: 1.25rem;
   border-top: 1px solid var(--rule);
@@ -233,8 +202,6 @@ th { font: 500 .77rem var(--mono); color: var(--mint); white-space: nowrap; }
   .hero, .about, .detail-notes { grid-template-columns: 1fr; }
   .hero { gap: 1.85rem; }
   .hero h1 { font-size: clamp(4.6rem, 18vw, 8.4rem); }
-  .hero-visual { max-width: 34rem; }
-  .visual-frame { aspect-ratio: 1.32; }
 }
 @media (max-width: 560px) {
   .brand { gap: .5rem; font-size: .9rem; }
