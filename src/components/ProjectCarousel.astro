@@ -103,19 +103,9 @@ const { projects } = Astro.props;
   .showcase {
     position: relative;
     padding: 9px 9px 0;
-    border: 1px solid #46515e;
-    background: var(--panel);
-    box-shadow: 8px 8px 0 #080a0c;
-  }
-  .showcase::before {
-    content: "";
-    position: absolute;
-    inset: -14% -5% -14% -15%;
-    z-index: -1;
-    pointer-events: none;
-    background: radial-gradient(#9ce8d160 1px, transparent 1.5px) 0 0 / 18px 18px;
-    mask-image: radial-gradient(ellipse, #000 55%, transparent 94%);
-    animation: drift 12s linear infinite;
+    border: 1px solid #617077;
+    background: linear-gradient(145deg, #1c2830, #10151e 72%);
+    box-shadow: 6px 6px 0 #070c13, 0 15px 46px #03070a70;
   }
   .screen {
     position: relative;
@@ -196,15 +186,13 @@ const { projects } = Astro.props;
   .announcement { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   @keyframes approach { to { transform: scale(1.055); } }
   @keyframes lamplight { from { opacity: .1; } to { opacity: .8; } }
-  @keyframes drift { to { background-position: 18px -18px; } }
-  .showcase:not(.playing)::before, .showcase:not(.playing) .scene img,
+  .showcase:not(.playing) .scene img,
   .showcase:not(.playing) .scene::before { animation-play-state: paused; }
   @media (max-width: 760px) {
-    .showcase::before { inset-inline: -12px; }
     .screen { aspect-ratio: 1.5; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .showcase::before, .showcase .scene:not([inert]) img, .scene::before { animation: none; }
+    .showcase .scene:not([inert]) img, .scene::before { animation: none; }
     .scene::before { opacity: 0; }
     .scene { transition: none; }
   }
