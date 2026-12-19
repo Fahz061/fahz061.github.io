@@ -1,0 +1,67 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectCarousel from '../components/ProjectCarousel.astro';
+import Base from '../layouts/Base.astro';
+
+import { localize } from '../i18n';
+const fr = Astro.currentLocale === 'fr';
+const projects = (await getCollection('projects')).map(project => localize(project, fr)).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title={fr ? 'Fahad Malik | Portfolio en développement logiciel' : 'Fahad Malik | Software Development Portfolio'} description={fr ? 'Étudiant en informatique au Collège Vanier, dans le Grand Montréal, je présente mes projets de développement web, d’API et d’applications Java.' : 'Fahad Malik is a computer science student at Vanier College in Greater Montréal. See his work on a museum catalog API, an auction marketplace, and a Java appointment system.'}>
+  <section class="hero" aria-labelledby="name">
+    <div class="code-lines" aria-hidden="true">
+      <code><b>const</b> query = new URLSearchParams(&#123; page &#125;);</code>
+      <code><b>await</b> fetch(uri, requestOptions);</code>
+      <code><b>return</b> JSON.parse(text);</code>
+    </div>
+    <div class="hero-copy">
+      <p class="label"><span class="status-dot" aria-hidden="true"></span> {fr ? "À la recherche d’un stage en développement logiciel" : "Seeking a software development internship"}</p>
+      <div class="hero-name">
+        <h1 id="name">Fahad<br />Malik<span>.</span></h1>
+        <code aria-hidden="true"><b>if</b> (!response.ok) &#123;<br />&nbsp; <b>return</b> null;<br />&#125;</code>
+      </div>
+      <p class="intro">{fr ? "J’étudie en informatique au Collège Vanier. Je développe des applications web, des API REST et des applications de bureau." : "I study computer science at Vanier College and build web applications, REST APIs, and desktop software."}</p>
+      <div class="actions">
+        <a href="#work" class="button primary">{fr ? "Voir mes projets" : "View my work"} <span aria-hidden="true">↓</span></a>
+        <a href="https://github.com/Fahz061" class="button secondary">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <ProjectCarousel projects={projects} />
+  </section>
+
+  <section id="work" class="work" aria-labelledby="work-title">
+    <div class="section-heading">
+      <h2 id="work-title">{fr ? "Projets choisis" : "Selected work"}</h2>
+      <a href="https://github.com/Fahz061">{fr ? "Plus sur GitHub" : "More on GitHub"} <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="project-grid">
+      {projects.map(({ id, data }) => (
+        <article class="project">
+          <div class="project-top">
+            <p class="label">{data.type}</p>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+          <h3><a href={(fr ? '/fr/projects/' : '/projects/') + id + '/'}>{data.title}</a></h3>
+          <p class="project-summary">{data.summary}</p>
+          <p class="project-role">{data.role}</p>
+          <ul class="tags" aria-label="Technologies">
+            {data.stack.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div>
+      <p class="label">{fr ? "Collège Vanier · Informatique" : "Vanier College · Computer Science"}</p>
+      <h2 id="about-title">{fr ? "À propos de moi" : "About me"}</h2>
+      <p>{fr ? "J’aime comprendre ce qui se passe entre un clic et la mise à jour d’une base de données. J’utilise PHP et JavaScript pour mes applications web et mes API, ainsi que Java et MySQL pour mes applications de bureau." : "I like figuring out what happens between a button click and a database update. I use PHP and JavaScript to build web apps and APIs, and Java with MySQL for desktop projects."}</p>
+    </div>
+    <div class="contact">
+      <h3>{fr ? "Me joindre" : "Get in touch"}</h3>
+      <p>{fr ? "Je cherche un stage en développement logiciel dans le Grand Montréal." : "I’m looking for a software development internship in Greater Montréal."}</p>
+      <a href="https://www.linkedin.com/in/fahad-m-9b8b64198/" class="button secondary">{fr ? "Me joindre sur LinkedIn" : "Connect on LinkedIn"} <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</Base>

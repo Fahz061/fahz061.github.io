@@ -9,13 +9,17 @@ interface Props {
   description: string;
 }
 const { title, description } = Astro.props;
+const fr = Astro.currentLocale === 'fr';
+const home = fr ? '/fr/' : '/';
+const enPath = Astro.url.pathname.replace(/^\/fr\//, '/');
+const frPath = '/fr' + enPath;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 const preview = await getImage({ src: terminal, width: 1200, format: 'webp' });
 const github = 'https://github.com/Fahz061';
 const linkedin = 'https://www.linkedin.com/in/fahad-m-9b8b64198/';
 ---
 <!doctype html>
-<html lang="en">
+<html lang={fr ? 'fr-CA' : 'en-CA'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -30,27 +34,48 @@ const linkedin = 'https://www.linkedin.com/in/fahad-m-9b8b64198/';
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="alternate" hreflang="en-CA" href={new URL(enPath, canonical)} />
+    <link rel="alternate" hreflang="fr-CA" href={new URL(frPath, canonical)} />
+    <script is:inline>
+      try {
+        if (location.pathname === '/' && localStorage.getItem('portfolio-lang') === 'fr')
+          location.replace('/fr/' + location.search + location.hash);
+      } catch {}
+    </script>
     <title>{title}</title>
   </head>
-  <body class:list={{ 'project-page': Astro.url.pathname.startsWith('/projects/') }}>
+  <body class:list={{ 'project-page': enPath.startsWith('/projects/') }}>
     <CodeSky />
-    <a href="#main" class="skip">Skip to content</a>
+    <a href="#main" class="skip">{fr ? 'Aller au contenu' : 'Skip to content'}</a>
     <header class="site-header">
       <div class="shell header-inner">
-        <a class="brand" href="/" aria-label="Fahad Malik home"><span aria-hidden="true" class="monogram">FM</span><span>Fahad Malik</span></a>
-        <nav aria-label="Main">
-          <a href="/#work">Work</a>
-          <a href="/#about">About</a>
+        <a class="brand" href={home} aria-label={fr ? 'Accueil de Fahad Malik' : 'Fahad Malik home'}><span aria-hidden="true" class="monogram">FM</span><span>Fahad Malik</span></a>
+        <nav aria-label={fr ? 'Navigation principale' : 'Main'}>
+          <a href={home + '#work'}>{fr ? 'Projets' : 'Work'}</a>
+          <a href={home + '#about'}>{fr ? 'À propos' : 'About'}</a>
           <a href={linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
           <button id="background-motion" type="button" hidden>
-            <span aria-hidden="true"></span> Motion
+            <span aria-hidden="true"></span> {fr ? 'Animation' : 'Motion'}
           </button>
+          <div class="languages" role="group" aria-label={fr ? 'Langue' : 'Language'}>
+            <a lang="en" hreflang="en-CA" aria-label="English" aria-current={!fr ? 'page' : undefined} href={enPath}>EN</a>
+            <a lang="fr" hreflang="fr-CA" aria-label="Français" aria-current={fr ? 'page' : undefined} href={frPath}>FR</a>
+          </div>
         </nav>
+        <script>
+          document.querySelectorAll<HTMLAnchorElement>('.languages a').forEach(link => {
+            link.addEventListener('click', () => {
+              link.hash = location.hash;
+              link.search = location.search;
+              try { localStorage.setItem('portfolio-lang', link.lang); } catch {}
+            });
+          });
+        </script>
       </div>
     </header>
     <main id="main" class="shell"><slot /></main>
     <footer class="shell site-footer">
-      <span>Fahad Malik · Greater Montréal</span>
+      <span>Fahad Malik · {fr ? 'Grand Montréal' : 'Greater Montréal'}</span>
       <div>
         <a href={github}>GitHub <span aria-hidden="true">↗</span></a>
         <a href={linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>

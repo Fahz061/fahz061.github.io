@@ -109,7 +109,9 @@
 
     function updateMotion() {
       cancelAnimationFrame(frame);
-      const label = enabled ? 'Pause background motion' : 'Play background motion';
+      const label = document.documentElement.lang.startsWith('fr')
+        ? (enabled ? 'Suspendre l’animation de fond' : 'Activer l’animation de fond')
+        : enabled ? 'Pause background motion' : 'Play background motion';
       toggle.setAttribute('aria-label', label);
       toggle.title = label;
       toggle.classList.toggle('running', enabled);

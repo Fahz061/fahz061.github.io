@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import Detail from '../../../components/Detail.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('projects')).map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }));
+}
+
+---
+<Detail project={Astro.props.project} />

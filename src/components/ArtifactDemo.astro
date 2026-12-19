@@ -1,5 +1,12 @@
 ---
-const artifacts = [
+const fr = Astro.currentLocale === 'fr';
+const artifacts = fr ? [
+  { title: 'Statue d’Hatchepsout', type: 'Statue', credit: 'Anonyme' },
+  { title: 'Marbres du Parthénon (fragment)', type: 'Sculpture', credit: 'Anonyme' },
+  { title: 'La Grande Vague de Kanagawa', type: 'Estampe sur bois', credit: 'Hokusai' },
+  { title: 'Étude de jeune femme', type: 'Peinture', credit: 'Rembrandt' },
+  { title: 'Panneau maya en relief', type: 'Relief', credit: 'Anonyme' },
+] : [
   { title: 'Statue of Hatshepsut', type: 'Statue', credit: 'Anonymous' },
   { title: 'The Parthenon Marbles (Fragment)', type: 'Sculpture', credit: 'Anonymous' },
   { title: 'Under the Wave off Kanagawa', type: 'Woodblock Print', credit: 'Hokusai' },
@@ -8,16 +15,16 @@ const artifacts = [
 ];
 ---
 <section class="artifact-demo" aria-labelledby="demo-title" data-artifact-demo>
-  <h2 id="demo-title">Try the artifact search</h2>
-  <p>Search a small set of sample records in your browser.</p>
+  <h2 id="demo-title">{fr ? "Rechercher une œuvre" : "Try the artifact search"}</h2>
+  <p>{fr ? "Explorez quelques fiches d’exemple dans votre navigateur." : "Search a small set of sample records in your browser."}</p>
   <div data-controls hidden>
-    <label for="demo-search">Search by title, type, or artist</label>
+    <label for="demo-search">{fr ? "Rechercher par titre, type ou artiste" : "Search by title, type, or artist"}</label>
     <input id="demo-search" type="search" placeholder="Try Hokusai" />
   </div>
-  <p class="demo-status" aria-live="polite" data-count>{artifacts.length} artifacts</p>
-  <div class="table-wrap" tabindex="0" role="region" aria-label="Matching artifacts">
+  <p class="demo-status" aria-live="polite" data-count>{artifacts.length} {fr ? 'œuvres' : 'artifacts'}</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label={fr ? 'Œuvres trouvées' : 'Matching artifacts'}>
     <table>
-      <thead><tr><th scope="col">Artifact</th><th scope="col">Type</th><th scope="col">Artist</th></tr></thead>
+      <thead><tr><th scope="col">{fr ? 'Œuvre' : 'Artifact'}</th><th scope="col">Type</th><th scope="col">{fr ? 'Artiste' : 'Artist'}</th></tr></thead>
       <tbody>
         {artifacts.map(({ title, type, credit }) => (
           <tr data-artifact><td>{title}</td><td>{type}</td><td>{credit}</td></tr>
@@ -27,6 +34,8 @@ const artifacts = [
   </div>
 </section>
 <script>
+  const french = document.documentElement.lang.startsWith('fr');
+  const normalize = (value: string) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replaceAll('œ', 'oe').replaceAll('’', "'");
   const demo = document.querySelector('[data-artifact-demo]');
   const controls = demo?.querySelector<HTMLElement>('[data-controls]');
   const field = controls?.querySelector('input');
@@ -34,15 +43,17 @@ const artifacts = [
   const rows = Array.from(demo?.querySelectorAll<HTMLTableRowElement>('[data-artifact]') ?? []);
   if (controls && field && count) {
     field.addEventListener('input', () => {
-      const term = field.value.toLowerCase().trim();
+      const term = normalize(field.value).trim();
       let matches = 0;
 
       for (const row of rows) {
-        row.hidden = !(row.textContent ?? '').toLowerCase().includes(term);
+        row.hidden = !normalize(row.textContent ?? '').includes(term);
         if (!row.hidden) matches++;
       }
 
-      count.textContent = matches === 0
+      count.textContent = french
+        ? (matches === 0 ? 'Aucune œuvre trouvée' : matches + (matches === 1 ? ' œuvre' : ' œuvres'))
+        : matches === 0
         ? 'No matching artifacts'
         : matches + (matches === 1 ? ' artifact' : ' artifacts');
     });

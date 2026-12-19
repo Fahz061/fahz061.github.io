@@ -4,13 +4,14 @@ import type { CollectionEntry } from 'astro:content';
 interface Props {
   projects: CollectionEntry<'projects'>[];
 }
+const fr = Astro.currentLocale === 'fr';
 const { projects } = Astro.props;
 ---
 
-<section class="showcase" aria-roledescription="carousel" aria-label="Featured projects">
+<section class="showcase" aria-roledescription={fr ? 'carrousel' : 'carousel'} aria-label={fr ? 'Projets en vedette' : 'Featured projects'}>
   <div class="screen">
     {projects.map(({ data, id }, index) => (
-      <a class="scene" data-project={id} href={'/projects/' + id + '/'} inert={index !== 0}>
+      <a class="scene" data-project={id} href={(fr ? '/fr/projects/' : '/projects/') + id + '/'} inert={index !== 0}>
         <img src={data.artwork.src} alt="" width={data.artwork.width} height={data.artwork.height}
           fetchpriority={index === 0 ? 'high' : 'low'} />
         <span>{data.title}</span>
@@ -18,12 +19,12 @@ const { projects } = Astro.props;
     ))}
   </div>
   <div class="controls" hidden>
-    <button class="playback" type="button" aria-label="Play slideshow"></button>
+    <button class="playback" type="button" aria-label={fr ? 'Lire le diaporama' : 'Play slideshow'}></button>
     <div class="position" aria-hidden="true">
       {projects.map((_, index) => <span class:list={{ current: index === 0 }}></span>)}
     </div>
-    <button type="button" class="previous" aria-label="Previous project">←</button>
-    <button type="button" class="next" aria-label="Next project">→</button>
+    <button type="button" class="previous" aria-label={fr ? 'Projet précédent' : 'Previous project'}>←</button>
+    <button type="button" class="next" aria-label={fr ? 'Projet suivant' : 'Next project'}>→</button>
   </div>
   <span class="announcement" role="status"></span>
 </section>
@@ -53,7 +54,7 @@ const { projects } = Astro.props;
     playing = enabled;
     window.clearInterval(timer);
     showcase.classList.toggle('playing', enabled);
-    playback.setAttribute('aria-label', enabled ? 'Pause slideshow' : 'Play slideshow');
+    playback.setAttribute('aria-label', document.documentElement.lang.startsWith('fr') ? (enabled ? 'Suspendre le diaporama' : 'Lire le diaporama') : enabled ? 'Pause slideshow' : 'Play slideshow');
     if (enabled) {
       timer = window.setInterval(() => {
         const hovering = window.matchMedia('(hover: hover)').matches && screen.matches(':hover');

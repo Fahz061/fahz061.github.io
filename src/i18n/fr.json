@@ -1,0 +1,37 @@
+{
+  "artifacts": {
+    "type": "API REST et client web",
+    "summary": "Un catalogue de musée pour filtrer les œuvres, consulter les crédits des artistes et gérer les fiches de la collection.",
+    "role": "J’ai développé les points de terminaison de l’API pour les œuvres et le client JavaScript du catalogue.",
+    "contributions": [
+      "J’ai créé les routes de consultation de la liste et des fiches, avec des filtres par titre, département, culture et appartenance au domaine public.",
+      "J’ai ajouté la création, la modification et la suppression de fiches, validé les requêtes et documenté l’API avec OpenAPI.",
+      "J’ai développé un client distinct avec Bootstrap et JavaScript pour parcourir les résultats par page, consulter les crédits et ajouter ou supprimer des fiches."
+    ],
+    "label": "Consulter ma spécification OpenAPI",
+    "focus": "Les routes Slim transmettent les requêtes à un service qui valide les données. Le modèle interroge ensuite MariaDB. Le client conserve les filtres quand on change de page. La démo ci-dessous utilise un échantillon de données."
+  },
+  "anyauction": {
+    "type": "Application web en équipe",
+    "summary": "Une plateforme d’enchères pour mettre des articles en vente, faire des offres et suivre des enchères.",
+    "role": "J’ai développé le tableau de bord d’administration et les outils de modération.",
+    "contributions": [
+      "J’ai créé le tableau de bord et les routes pour retirer des annonces, avertir les utilisateurs, suspendre des comptes et les réactiver.",
+      "J’ai ajouté les migrations de base de données et les méthodes du modèle pour la modération, puis bloqué la connexion des comptes suspendus."
+    ],
+    "label": "Voir mon contrôleur d’administration",
+    "focus": "Le tableau de bord transmet chaque action de modération à un contrôleur PHP. Celui-ci vérifie le rôle de l’administrateur et le jeton du formulaire avant de modifier l’annonce ou le compte à l’aide du modèle."
+  },
+  "garage-appointments": {
+    "title": "Rendez-vous au garage",
+    "type": "Application de bureau en équipe",
+    "summary": "Une application Java pour gérer la clientèle d’un garage automobile et planifier les rendez-vous.",
+    "role": "J’ai développé la couche d’accès aux données en Java et la logique du contrôleur de rendez-vous.",
+    "contributions": [
+      "J’ai programmé l’accès aux rendez-vous, aux employés et aux services avec JDBC et créé une fabrique d’objets d’accès aux données (DAO).",
+      "J’ai écrit la logique du contrôleur qui valide les données et gère l’ajout, la modification et la suppression de rendez-vous depuis l’interface Swing."
+    ],
+    "label": "Voir mes modifications aux DAO et au contrôleur",
+    "focus": "Swing transmet les données du formulaire au contrôleur, qui les valide avant d’appeler le DAO. Celui-ci exécute les requêtes SQL avec JDBC et renvoie les objets Java à afficher."
+  }
+}
